@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CNG Himra la menace" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
 
   <style>
     :root {
@@ -498,21 +499,39 @@
     };
 
     const SPRITE_MAP = {
-      pushup_slow: 'assets/sprites/pompes-lentes-311.webp',
-      pushup_exp: 'assets/sprites/pompes-explosives.webp',
-      pushup_decline: 'assets/sprites/pompes-declinees.webp',
-      rowing: 'assets/sprites/rowing-unilateral-haltere.webp',
-      press: 'assets/sprites/developpe-epaules-halteres.webp',
-      curl: 'assets/sprites/curl-marteau-haltere.webp',
-      squat: 'assets/sprites/goblet-squat-haltere.webp',
-      bulgarian: 'assets/sprites/fentes-bulgares-halteres.webp',
-      rdl: 'assets/sprites/souleve-terre-jambes-tendues.webp',
-      calf: 'assets/sprites/mollets-debout.webp',
-      plank: 'assets/sprites/gainage-planche.webp',
-      run: 'assets/sprites/footing-endurance.webp',
-      sprint: 'assets/sprites/accelerations-sprint.webp',
-      lateral: 'assets/sprites/elevations-laterales.webp',
-      stretch: 'assets/sprites/mobilite-etirements.webp'
+      pushup_slow: 'ressources/sprites/pompes-lentes-311.jpg',
+      pushup_exp: 'ressources/sprites/pompes-explosives.jpg',
+      pushup_decline: 'ressources/sprites/pompes-declinees.jpg',
+      rowing: 'ressources/sprites/rowing-unilateral-haltere.jpg',
+      press: 'ressources/sprites/developpe-epaules-banc.jpg',
+      curl: 'ressources/sprites/curl-marteau.jpg',
+      squat: 'ressources/sprites/goblet-squat.jpg',
+      bulgarian: 'ressources/sprites/fente-bulgare.jpg',
+      rdl: 'ressources/sprites/souleve-terre-halteres.jpg',
+      calf: 'ressources/sprites/mollets-debout.jpg',
+      plank: 'ressources/sprites/gainage-planche.jpg',
+      run: 'ressources/sprites/jogging-foulee.jpg',
+      sprint: 'ressources/sprites/sprint-montees-genoux.jpg',
+      lateral: 'ressources/sprites/elevations-laterales.jpg',
+      stretch: 'ressources/sprites/fente-etirement.jpg'
+    };
+
+    const OKKO_MAP = {
+      pushup_slow: 'ressources/ok-ko/pompes-lentes-311-okko.jpg',
+      pushup_exp: 'ressources/ok-ko/pompes-explosives-okko.jpg',
+      pushup_decline: 'ressources/ok-ko/pompes-declinees-okko.jpg',
+      rowing: 'ressources/ok-ko/rowing-unilateral-haltere-okko.jpg',
+      press: 'ressources/ok-ko/developpe-epaules-banc-okko.jpg',
+      curl: 'ressources/ok-ko/curl-marteau-okko.jpg',
+      squat: 'ressources/ok-ko/goblet-squat-okko.jpg',
+      bulgarian: 'ressources/ok-ko/fente-bulgare-okko.jpg',
+      rdl: 'ressources/ok-ko/souleve-terre-halteres-okko.jpg',
+      calf: 'ressources/ok-ko/mollets-debout-okko.jpg',
+      plank: 'ressources/ok-ko/gainage-planche-okko.jpg',
+      run: 'ressources/ok-ko/jogging-foulee-okko.jpg',
+      sprint: 'ressources/ok-ko/sprint-montees-genoux-okko.jpg',
+      lateral: 'ressources/ok-ko/elevations-laterales-okko.jpg',
+      stretch: 'ressources/ok-ko/fente-etirement-okko.jpg'
     };
 
     function renderExerciseVisual(ex) {
@@ -699,8 +718,11 @@
 
       box.querySelectorAll('.okko-open').forEach(b => b.addEventListener('click', () => {
         const ex = p.exercises[parseInt(b.dataset.idx, 10)];
+        const okkoSrc = OKKO_MAP[ex.svg] || '';
         document.getElementById('okko-title').textContent = ex.name;
-        document.getElementById('okko-good').textContent = `${ex.start} ${ex.exec}`;
+        document.getElementById('okko-good').innerHTML =
+          (okkoSrc ? `<img src="${okkoSrc}" alt="${ex.name} OK/KO" style="width:100%;border-radius:8px;margin-bottom:6px;object-fit:contain;" onerror="this.remove()" />` : '') +
+          `${ex.start} ${ex.exec}`;
         document.getElementById('okko-bad').textContent = ex.errors;
         okkoModal.classList.add('open');
       }));
@@ -829,6 +851,12 @@
     document.getElementById('btn-reset-week').addEventListener('click', () => {
       state.completedDays = {}; state.checkedSets = {}; saveState(); renderWeekStrip(); renderSelectedDay(); toast('Semaine réinitialisée !');
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     renderWeekStrip(); renderSelectedDay(); renderWater(); renderJournal(); updateTimerUI();
   </script>
