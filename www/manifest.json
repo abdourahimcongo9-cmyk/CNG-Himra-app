@@ -1,9 +1,12 @@
 {
   "name": "CNG Himra la menace",
   "short_name": "CNG Himra",
+  "description": "Application de coaching sportif personnel hors ligne pour Congo Abdou Rahim (15 ans, profil AS, Ouagadougou).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17"
+  "orientation": "portrait",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "lang": "fr-FR"
 }
