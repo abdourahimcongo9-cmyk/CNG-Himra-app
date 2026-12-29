@@ -15,12 +15,12 @@ const ASSETS_TO_CACHE = [
   './ressources/sprites/gainage-planche.jpg',
   './ressources/sprites/goblet-squat.jpg',
   './ressources/sprites/jogging-foulee.jpg',
+  './ressources/sprites/mollets-debout.jpg',
   './ressources/sprites/pompes-declinees.jpg',
   './ressources/sprites/pompes-explosives.jpg',
   './ressources/sprites/pompes-lentes-311.jpg',
+  './ressources/sprites/rowing-unilateral-haltere.jpg',
   './ressources/sprites/souleve-terre-halteres.jpg',
-  './ressources/sprites/sprint-montees-genoux.jpg',
-  // + 15e sprite si tu en as un autre dans sprites/
 
   // 15 comparatifs OK/KO
   './ressources/ok-ko/curl-biceps-debout-okko.jpg',
@@ -32,12 +32,12 @@ const ASSETS_TO_CACHE = [
   './ressources/ok-ko/gainage-planche-okko.jpg',
   './ressources/ok-ko/goblet-squat-okko.jpg',
   './ressources/ok-ko/jogging-foulee-okko.jpg',
+  './ressources/ok-ko/mollets-debout-okko.jpg',
   './ressources/ok-ko/pompes-declinees-okko.jpg',
   './ressources/ok-ko/pompes-explosives-okko.jpg',
   './ressources/ok-ko/pompes-lentes-311-okko.jpg',
-  './ressources/ok-ko/souleve-terre-halteres-okko.jpg',
-  './ressources/ok-ko/sprint-montees-genoux-okko.jpg'
-  // + 15e comparatif si tu en as un autre dans ok-ko/
+  './ressources/ok-ko/rowing-unilateral-haltere-okko.jpg',
+  './ressources/ok-ko/souleve-terre-halteres-okko.jpg'
 ];
 
 self.addEventListener('install', (event) => {
